@@ -23,7 +23,7 @@
                     Nama Lengkap
                 </label>
                 <input type="text" name="nama" class="w-full rounded-xl border-slate-200 p-3"
-                    value="{{ auth()->user()->name }}" required>
+                    value="{{ auth()->user()->name }}" required readonly>
             </div>
 
             <div>
@@ -31,16 +31,16 @@
                     Email
                 </label>
                 <input type="email" name="email" class="w-full rounded-xl border-slate-200 p-3"
-                    value="{{ auth()->user()->email }}" required>
+                    value="{{ auth()->user()->email }}" required readonly>
             </div>
 
-            {{-- SURAT LAMARAN --}}
+            {{-- UPLOAD SURAT LAMARAN --}}
             <div>
                 <label class="block text-sm font-bold text-slate-700 mb-1">
-                    Surat Lamaran
+                    Upload Surat Lamaran (PDF/DOC)
                 </label>
-                <textarea name="surat_lamaran" rows="5" class="w-full rounded-xl border-slate-200 p-3"
-                    placeholder="Tuliskan surat lamaran Anda..." required></textarea>
+                <input type="file" name="surat_lamaran_file" accept=".pdf,.doc,.docx"
+                    class="w-full rounded-xl border-slate-200 p-3">
             </div>
 
             {{-- UPLOAD CV --}}
@@ -52,10 +52,12 @@
             </div>
 
             {{-- BUTTON --}}
-            <button class="w-full rounded-xl bg-blue-600 py-4 text-lg font-bold text-white hover:bg-blue-700 transition">
+            <button type="submit"
+                class="w-full rounded-xl bg-blue-600 py-4 text-lg font-bold text-white hover:bg-blue-700 transition">
                 Kirim Lamaran
             </button>
 
         </form>
+
     </div>
 @endsection

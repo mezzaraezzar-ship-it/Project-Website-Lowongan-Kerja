@@ -23,13 +23,19 @@ class LamaranController extends Controller
         return view('pelamar.lamarans.index', compact('items'));
     }
 
+    public function create(Lowongan $lowongan)
+    {
+        abort_unless($lowongan->status === 'published', 404);
+
+        return view('pelamar.lamarans.apply', compact('lowongan'));
+    }
+
     public function store(Request $request, Lowongan $lowongan)
     {
         abort_unless($lowongan->status === 'published', 404);
 
         $user = $request->user();
 
-        // anti-duplicate apply
         $exists = Lamaran::where('lowongan_id', $lowongan->id)
             ->where('pelamar_id', $user->id)
             ->exists();
@@ -40,16 +46,25 @@ class LamaranController extends Controller
 
         $data = $request->validate([
             'cv' => ['required', 'file', 'mimes:pdf,doc,docx', 'max:5120'],
-            'surat_lamaran' => ['nullable', 'string', 'max:5000'],
+
+            // surat lamaran FILE
+            'surat_lamaran_file' => ['nullable', 'file', 'mimes:pdf,doc,docx', 'max:5120'],
         ]);
 
-        $path = Storage::disk('public')->putFile('cv', $request->file('cv'));
+        // simpan CV
+        $cvPath = Storage::disk('public')->putFile('cv', $request->file('cv'));
+
+        // simpan Surat Lamaran file (kalau ada)
+        $suratPath = null;
+        if ($request->hasFile('surat_lamaran_file')) {
+            $suratPath = Storage::disk('public')->putFile('surat_lamaran', $request->file('surat_lamaran_file'));
+        }
 
         $lamaran = Lamaran::create([
             'lowongan_id' => $lowongan->id,
             'pelamar_id' => $user->id,
-            'cv_path' => $path,
-            'surat_lamaran' => $data['surat_lamaran'] ?? null,
+            'cv_path' => $cvPath,
+            'surat_lamaran_path' => $suratPath,
             'status' => 'submitted',
         ]);
 
@@ -64,14 +79,6 @@ class LamaranController extends Controller
         return redirect()
             ->route('pelamar.lamarans.index')
             ->with('success', 'Lamaran berhasil dikirim.');
-    }
-    public function create($slug)
-    {
-        $lowongan = \App\Models\Lowongan::where('slug', $slug)
-            ->with('perusahaan')
-            ->firstOrFail();
-
-        return view('pelamar.lamarans.apply', compact('lowongan'));
     }
 
 }

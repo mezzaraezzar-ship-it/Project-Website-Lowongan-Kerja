@@ -43,8 +43,9 @@ class PerusahaanVerificationController extends Controller
         ]);
 
         return redirect()
-            ->route('admin.perusahaans.show', $perusahaan)
-            ->with('success', 'Perusahaan berhasil diverifikasi (ACTIVE).');
+    ->route('admin.perusahaans.index', ['status' => 'pending'])
+    ->with('success', 'Perusahaan berhasil diverifikasi.');
+
     }
 
     public function reject(Request $request, Perusahaan $perusahaan)
@@ -60,8 +61,9 @@ class PerusahaanVerificationController extends Controller
             'verified_by' => $request->user()->id,
         ]);
 
-        return redirect()
-            ->route('admin.perusahaans.show', $perusahaan)
-            ->with('success', 'Perusahaan ditolak (REJECTED).');
+       return redirect()
+    ->route('admin.perusahaans.index', ['status' => 'pending'])
+    ->with('success', 'Perusahaan ditolak.');
+
     }
 }

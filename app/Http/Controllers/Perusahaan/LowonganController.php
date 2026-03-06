@@ -14,10 +14,14 @@ class LowonganController extends Controller
     {
         $company = auth()->user()->perusahaan;
 
-        $items = Lowongan::where('perusahaan_id', $company->id)
+        $items = Lowongan::where('perusahaan_id', auth()->user()->perusahaan->id)
+            ->with([
+                'lamarans' => function ($q) {
+                    $q->latest();
+                }
+            ])
             ->latest()
-            ->paginate(12);
-
+            ->paginate(10);
         return view('perusahaan.lowongans.index', compact('items'));
     }
 

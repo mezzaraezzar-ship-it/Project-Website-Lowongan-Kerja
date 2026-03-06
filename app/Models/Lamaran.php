@@ -14,7 +14,7 @@ class Lamaran extends Model
         'lowongan_id',
         'pelamar_id',
         'cv_path',
-        'surat_lamaran',
+        'surat_lamaran_path',
         'status',
         'company_note',
         'decided_at',
@@ -38,4 +38,10 @@ class Lamaran extends Model
     {
         return $this->hasMany(LamaranStatusHistory::class, 'lamaran_id');
     }
+
+    public function chat()
+    {
+        return $this->hasOne(Chat::class);
+    }
+
 }

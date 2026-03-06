@@ -14,8 +14,13 @@ class PelamarProfile extends Model
         'alamat',
         'kota',
         'pendidikan_terakhir',
-        'linkedin_url',
         'portfolio_url',
+        'cv_url',
+        'foto_path',
+        'hobi',
+        'pengalaman_organisasi',
+        'pengalaman_pkl',
+        
     ];
 
     public function user(): BelongsTo

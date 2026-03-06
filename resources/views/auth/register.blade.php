@@ -86,6 +86,115 @@
                         </div>
                     </div>
 
+                    {{-- PILIH ROLE --}}
+                    <div>
+                        <label class="mb-2 block text-sm font-bold text-slate-700">
+                            Daftar Sebagai
+                        </label>
+
+                        <div class="grid grid-cols-2 gap-3">
+
+                            {{-- PELAMAR --}}
+                            <label
+                                class="relative flex cursor-pointer items-center gap-3 rounded-xl border p-4 text-sm font-semibold transition
+            {{ old('role','pelamar') == 'pelamar' ? 'border-blue-500 bg-blue-50' : 'border-slate-200 bg-slate-50/50' }}">
+                                <input type="radio" name="role" id="role-pelamar" value="pelamar" class="peer hidden"
+                                    {{ old('role','pelamar') == 'pelamar' ? 'checked' : '' }} required>
+
+                                <span
+                                    class="h-4 w-4 rounded-full border-2 peer-checked:bg-blue-600 peer-checked:border-blue-600"></span>
+
+                                <div>
+                                    <div class="font-bold">Pelamar</div>
+                                    <div class="text-xs text-slate-500">Cari & lamar pekerjaan</div>
+                                </div>
+                            </label>
+
+                            {{-- PERUSAHAAN --}}
+                            <label class="relative flex cursor-pointer items-center gap-3 rounded-xl border p-4 text-sm font-semibold transition
+            {{ old('role') == 'perusahaan' ? 'border-indigo-500 bg-indigo-50' : 'border-slate-200 bg-slate-50/50' }}">
+                                <input type="radio" name="role" id="role-perusahaan" value="perusahaan"
+                                    class="peer hidden" {{ old('role') == 'perusahaan' ? 'checked' : '' }} required>
+
+                                <span
+                                    class="h-4 w-4 rounded-full border-2 peer-checked:bg-indigo-600 peer-checked:border-indigo-600"></span>
+
+                                <div>
+                                    <div class="font-bold">Perusahaan</div>
+                                    <div class="text-xs text-slate-500">Pasang lowongan kerja</div>
+                                </div>
+                            </label>
+
+                        </div>
+                    </div>
+
+                    {{-- FORM PERUSAHAAN (MUNCUL JIKA ROLE = PERUSAHAAN) --}}
+                    <div id="form-perusahaan" class="mt-6 hidden space-y-5">
+
+                        <h3 class="text-sm font-extrabold text-slate-800">
+                            Informasi Perusahaan
+                        </h3>
+
+                        {{-- Nama Perusahaan --}}
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700">Nama Perusahaan</label>
+                            <input type="text" name="nama_perusahaan" value="{{ old('nama_perusahaan') }}"
+                                class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                                placeholder="PT Contoh Sukses Makmur">
+                        </div>
+
+                        {{-- Email Kantor --}}
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700">Email Kantor</label>
+                            <input type="email" name="email_kantor" value="{{ old('email_kantor') }}"
+                                class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm"
+                                placeholder="hr@perusahaan.com">
+                        </div>
+
+                        {{-- Telepon --}}
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700">Telepon</label>
+                            <input type="text" name="telepon" value="{{ old('telepon') }}"
+                                class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm"
+                                placeholder="08xxxxxxxxxx">
+                        </div>
+
+                        {{-- Alamat --}}
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700">Alamat</label>
+                            <textarea name="alamat" rows="3"
+                                class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm"
+                                placeholder="Alamat lengkap perusahaan">{{ old('alamat') }}</textarea>
+                        </div>
+
+                        {{-- Kota & Provinsi --}}
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="text" name="kota" placeholder="Kota" value="{{ old('kota') }}"
+                                class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
+                            <input type="text" name="provinsi" placeholder="Provinsi" value="{{ old('provinsi') }}"
+                                class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
+                        </div>
+
+                        {{-- Website --}}
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700">Website (Opsional)</label>
+                            <input type="url" name="website" value="{{ old('website') }}"
+                                class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm"
+                                placeholder="https://perusahaan.com">
+                        </div>
+
+                        {{-- Deskripsi --}}
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700">Deskripsi Perusahaan</label>
+                            <textarea name="deskripsi" rows="4"
+                                class="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm"
+                                placeholder="Jelaskan singkat tentang perusahaan">{{ old('deskripsi') }}</textarea>
+                        </div>
+
+                    </div>
+
+
+
                     {{-- Password --}}
                     <div>
                         <label class="mb-1.5 block text-sm font-bold text-slate-700">Password</label>
@@ -156,3 +265,24 @@
     </div>
 </div>
 @endsection
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const roleInputs = document.querySelectorAll('input[name="role"]');
+    const formPerusahaan = document.getElementById('form-perusahaan');
+
+    function toggleForm() {
+        const selected = document.querySelector('input[name="role"]:checked');
+        if (selected && selected.value === 'perusahaan') {
+            formPerusahaan.classList.remove('hidden');
+        } else {
+            formPerusahaan.classList.add('hidden');
+        }
+    }
+
+    roleInputs.forEach(input => {
+        input.addEventListener('change', toggleForm);
+    });
+
+    toggleForm(); // run saat load
+});
+</script>
